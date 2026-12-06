@@ -173,9 +173,12 @@ jobs:
           CwALAFgDAABUKgAAAAA=
           PROJECT
           unzip -o source.zip
-      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-35 build-tools;35.0.0 platform-tools'
       - run: gradle --no-daemon assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: GlassMusic-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+          
