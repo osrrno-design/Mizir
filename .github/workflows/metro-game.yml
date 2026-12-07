@@ -1,0 +1,35 @@
+name: Metro Zone 3D APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Распаковать игру
+        run: unzip -q MetroZone3D-project.zip -d metro-game
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Собрать APK
+        working-directory: metro-game
+        run: gradle --no-daemon assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Metro-Zone-3D-APK
+          path: metro-game/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
